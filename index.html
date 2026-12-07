@@ -43,6 +43,12 @@
       white-space: nowrap;
     }
 
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
     /* Top progress bar */
     .progress-track {
       position: fixed;
@@ -87,7 +93,7 @@
       inset: 0;
       width: 1280px;
       height: 720px;
-      padding: 38px 60px 44px 60px;
+      padding: 36px 56px 50px 56px;
       display: none;
       flex-direction: column;
       background: var(--bg-graphite);
@@ -103,20 +109,21 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Common Header & Slide Number (1pt = 1.3333px parity with PPTX) */
+    /* Common Header & Slide Number */
     .slide-header {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       text-align: right;
+      flex-shrink: 0;
     }
     .slide-title {
-      font-size: 44px;
+      font-size: 46px;
       font-weight: 700;
       color: var(--text-ivory);
       line-height: 1.15;
       letter-spacing: -0.3px;
     }
     .slide-subtitle {
-      font-size: 22.5px;
+      font-size: 24px;
       font-weight: 400;
       color: var(--text-grey);
       margin-top: 8px;
@@ -124,13 +131,14 @@
     }
     .slide-num {
       position: absolute;
-      bottom: 14px;
-      left: 28px;
-      font-size: 13.5px;
+      bottom: 16px;
+      left: 56px;
+      font-size: 14px;
       font-weight: 500;
-      color: #646F7A;
+      color: #6B7784;
       direction: ltr;
       font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
 
     /* ================= SLIDE 1: COVER ================= */
@@ -146,16 +154,18 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
+      align-items: center;
+      text-align: center;
     }
     .s1-en-title {
       direction: ltr;
-      text-align: right;
+      text-align: center;
       font-size: 62px;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.12;
       color: var(--text-ivory);
-      letter-spacing: -0.6px;
+      letter-spacing: -0.5px;
+      width: 100%;
     }
     .s1-bar {
       width: 100%;
@@ -169,7 +179,7 @@
       text-align: center;
     }
     .s1-he-sub .line1 {
-      font-size: 32px;
+      font-size: 33px;
       font-weight: 700;
       color: var(--accent-sage);
       margin-bottom: 10px;
@@ -224,16 +234,17 @@
       border-radius: 3px 0 0 3px;
     }
     .s2-card h3 {
-      font-size: 25px;
+      font-size: 26.5px;
       font-weight: 700;
       color: var(--accent-sage);
       margin-bottom: 7px;
-      line-height: 1.25;
+      line-height: 1.22;
     }
     .s2-card p {
-      font-size: 20.5px;
+      font-size: 22px;
       line-height: 1.44;
       color: var(--text-ivory);
+      text-wrap: balance;
     }
 
     /* ================= SLIDE 3: 360 BENTO ================= */
@@ -241,8 +252,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: 22px;
+      gap: 20px;
       flex: 1;
+      min-height: 0;
     }
     .bento-card {
       background: var(--card-charcoal);
@@ -252,7 +264,7 @@
       overflow: hidden;
     }
     .bento-top {
-      height: 60px;
+      height: 54px;
       background: var(--accent-sage);
       display: flex;
       align-items: center;
@@ -262,8 +274,8 @@
       flex-shrink: 0;
     }
     .bento-top svg {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       stroke: #14171A;
       fill: none;
       stroke-width: 2.1;
@@ -271,51 +283,54 @@
       stroke-linejoin: round;
     }
     .bento-body {
-      padding: 16px 24px;
+      padding: 14px 24px 16px 24px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
     .bento-body h3 {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 700;
       color: var(--accent-sage);
-      margin-bottom: 8px;
-      line-height: 1.22;
+      margin-bottom: 7px;
+      line-height: 1.2;
     }
     .bento-body p {
-      font-size: 19.5px;
+      font-size: 20.5px;
       line-height: 1.38;
       color: var(--text-ivory);
+      text-wrap: pretty;
     }
 
     /* ================= SLIDE 4: LEADERSHIP ================= */
     .s4-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      gap: 26px;
       flex: 1;
+      min-height: 0;
     }
     .s4-card {
       background: var(--card-charcoal);
       border: 1px solid var(--border-slate);
-      padding: 32px 26px 26px 26px;
+      padding: 28px 26px 24px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
     .s4-icon {
-      width: 118px;
-      height: 118px;
+      width: 112px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
     }
     .s4-icon svg {
-      width: 108px;
-      height: 108px;
+      width: 102px;
+      height: 102px;
       stroke: var(--accent-slate);
       fill: none;
       stroke-width: 1.85;
@@ -323,71 +338,84 @@
       stroke-linejoin: round;
     }
     .s4-divider {
-      width: 78%;
+      width: 80%;
       height: 1px;
       background: var(--border-subtle);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
     }
     .s4-text {
       width: 100%;
       text-align: right;
     }
     .s4-text h3 {
-      font-size: 25.5px;
+      font-size: 27px;
       font-weight: 700;
       color: var(--text-ivory);
       line-height: 1.25;
       margin-bottom: 12px;
     }
     .s4-text p {
-      font-size: 19.5px;
+      font-size: 21.5px;
       line-height: 1.46;
-      color: var(--text-grey);
+      color: var(--text-soft);
+      text-wrap: balance;
     }
 
     /* ================= SLIDES 5 & 6: CASE STUDIES ================= */
     .cs-flow {
       display: grid;
-      grid-template-columns: 272px 32px 1fr 32px 258px;
+      grid-template-columns: 278px 30px 1fr 30px 264px;
       align-items: stretch;
       flex: 1;
       gap: 4px;
+      min-height: 0;
     }
     .cs-card {
       background: var(--card-charcoal);
       border: 1px solid var(--border-slate);
       border-radius: 8px;
-      padding: 22px 20px;
+      padding: 20px 20px;
       display: flex;
       flex-direction: column;
     }
     .cs-card h3 {
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 700;
       color: var(--accent-sage);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.2;
     }
     .cs-card.center h3 {
       color: var(--text-ivory);
     }
     .cs-card p {
-      font-size: 18.5px;
-      line-height: 1.45;
+      font-size: 19.5px;
+      line-height: 1.44;
       color: var(--text-ivory);
+      text-wrap: pretty;
+    }
+    .cs-card.compact-side p {
+      font-size: 19px;
+      line-height: 1.42;
     }
     .cs-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .cs-bullets li {
       position: relative;
       padding-right: 18px;
-      font-size: 17.5px;
-      line-height: 1.4;
+      font-size: 18.2px;
+      line-height: 1.38;
       color: var(--text-soft);
+      text-wrap: pretty;
+    }
+    .cs-bullets.compact li {
+      font-size: 17.8px;
+      line-height: 1.36;
     }
     .cs-bullets li::before {
       content: "•";
@@ -408,8 +436,8 @@
       justify-content: center;
     }
     .cs-arrow svg {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       stroke: var(--accent-slate);
       fill: none;
       stroke-width: 2.6;
@@ -431,40 +459,43 @@
       margin-bottom: 14px;
     }
     .cs-result h3 {
-      font-size: 27px;
+      font-size: 28px;
       font-weight: 700;
       color: var(--accent-sage);
       margin-bottom: 14px;
       line-height: 1.2;
     }
     .cs-result p {
-      font-size: 19.5px;
+      font-size: 20.5px;
       line-height: 1.48;
       color: var(--text-ivory);
+      text-wrap: balance;
     }
 
-    /* ================= SLIDE 7: TECH & DATA (Balanced Executive Card Layout) ================= */
+    /* ================= SLIDE 7: TECH & DATA ================= */
     .s7-wrap {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
       flex: 1;
+      min-height: 0;
     }
     .s7-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 28px;
       flex: 1;
+      min-height: 0;
     }
     .s7-card {
       background: var(--card-charcoal);
       border: 1px solid var(--border-slate);
       border-radius: 8px;
-      padding: 34px 36px;
+      padding: 32px 34px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 24px;
+      gap: 22px;
     }
     .s7-card-icon {
       align-self: flex-end;
@@ -479,25 +510,27 @@
       stroke-linejoin: round;
     }
     .s7-card h3 {
-      font-size: 28px;
+      font-size: 29.5px;
       font-weight: 700;
       color: var(--accent-sage);
       margin-bottom: 14px;
-      line-height: 1.25;
+      line-height: 1.22;
     }
     .s7-card p {
-      font-size: 21.5px;
-      line-height: 1.5;
+      font-size: 23px;
+      line-height: 1.48;
       color: var(--text-ivory);
+      text-wrap: balance;
     }
     .s7-banner {
       background: var(--card-result);
       border: 1.5px solid var(--accent-sage);
       border-radius: 10px;
-      padding: 22px 30px;
-      font-size: 23.5px;
+      padding: 20px 30px;
+      font-size: 24.5px;
       color: var(--accent-sage);
       line-height: 1.35;
+      flex-shrink: 0;
     }
     .s7-banner strong {
       color: var(--text-ivory);
@@ -510,11 +543,12 @@
       display: flex;
       align-items: center;
       flex: 1;
+      min-height: 0;
     }
     .s8-line {
       position: absolute;
-      left: -60px;
-      right: -60px;
+      left: -56px;
+      right: -56px;
       top: 50%;
       height: 4px;
       background: var(--border-slate);
@@ -525,9 +559,9 @@
       z-index: 2;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
+      gap: 28px;
       width: 100%;
-      height: 480px;
+      height: 488px;
     }
     .s8-card {
       background: var(--card-charcoal);
@@ -546,23 +580,25 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+      flex-shrink: 0;
     }
     .s8-head .main {
-      font-size: 22.5px;
+      font-size: 24px;
       font-weight: 800;
       line-height: 1.22;
     }
     .s8-head .sub {
-      font-size: 17.5px;
+      font-size: 18.5px;
       font-weight: 600;
       direction: ltr;
       margin-top: 4px;
     }
     .s8-card p {
-      font-size: 20.5px;
+      font-size: 22px;
       line-height: 1.48;
       color: var(--text-ivory);
+      text-wrap: balance;
     }
 
     /* ================= SLIDE 9: PROOF OF CONCEPT ================= */
@@ -570,7 +606,7 @@
       background: var(--card-charcoal);
       border: 1.2px solid var(--border-slate);
       border-radius: 10px;
-      padding: 34px 58px;
+      padding: 34px 56px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -578,14 +614,15 @@
     }
     .s9-sub {
       text-align: center;
-      font-size: 29px;
+      font-size: 31px;
       font-weight: 700;
       color: var(--accent-sage);
     }
     .s9-intro {
-      font-size: 22px;
+      font-size: 23.5px;
       color: var(--text-ivory);
       line-height: 1.42;
+      text-wrap: balance;
     }
     .s9-list {
       list-style: none;
@@ -598,7 +635,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      font-size: 22px;
+      font-size: 23.5px;
       color: var(--text-ivory);
     }
     .s9-list li svg {
@@ -615,7 +652,7 @@
       border-top: 1px solid var(--border-subtle);
       padding-top: 18px;
       text-align: center;
-      font-size: 25px;
+      font-size: 26.5px;
       font-weight: 700;
       color: var(--accent-sage);
     }
@@ -639,9 +676,9 @@
     }
     .s10-row {
       display: grid;
-      grid-template-columns: 160px 1fr;
+      grid-template-columns: 168px 1fr;
       align-items: center;
-      font-size: 22.5px;
+      font-size: 24px;
     }
     .s10-lbl {
       font-weight: 700;
@@ -682,7 +719,7 @@
       border-radius: 6px;
     }
     .s10-qr-caption {
-      font-size: 20.5px;
+      font-size: 21.5px;
       color: var(--text-grey);
     }
 
@@ -690,24 +727,26 @@
     .s11-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      gap: 24px;
       flex: 1;
+      min-height: 0;
     }
     .s11-card {
       background: var(--card-charcoal);
       border: 1px solid var(--border-slate);
-      padding: 20px 22px;
+      padding: 20px 20px;
       display: flex;
       flex-direction: column;
     }
     .s11-head {
       background: var(--accent-sage);
       color: #14171A;
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 800;
       text-align: center;
-      padding: 16px 12px;
-      margin-bottom: 20px;
+      padding: 15px 10px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
     }
     .s11-list {
       list-style: none;
@@ -719,9 +758,10 @@
     .s11-list li {
       position: relative;
       padding-right: 18px;
-      font-size: 19.5px;
+      font-size: 21px;
       line-height: 1.38;
       color: var(--text-ivory);
+      text-wrap: pretty;
     }
     .s11-list li::before {
       content: "•";
@@ -729,6 +769,15 @@
       right: 0;
       color: var(--accent-sage);
       font-weight: 800;
+    }
+    .s11-carriers {
+      display: block;
+      direction: ltr;
+      text-align: right;
+      font-size: 18.5px;
+      color: var(--text-soft);
+      margin-top: 3px;
+      white-space: nowrap;
     }
 
     /* ================= SLIDE 12: APPENDIX B ================= */
@@ -745,9 +794,10 @@
       border: 1px solid var(--border-slate);
       border-radius: 8px;
       padding: 26px 34px;
-      font-size: 22.5px;
+      font-size: 24px;
       line-height: 1.48;
       color: var(--text-ivory);
+      text-wrap: balance;
     }
     .s12-card::before {
       content: "";
@@ -760,7 +810,7 @@
       border-radius: 3px 0 0 3px;
     }
     .s12-card strong {
-      font-size: 25px;
+      font-size: 26px;
       color: var(--accent-sage);
       font-weight: 700;
       margin-left: 10px;
@@ -923,20 +973,20 @@
       <section class="slide" data-slide="2">
         <header class="slide-header">
           <h1 class="slide-title">האתגר שאני פותר</h1>
-          <p class="slide-subtitle">התאמה גמישה למבנה הארגוני שלכם – מהיום הראשון.</p>
+          <p class="slide-subtitle">התאמה גמישה למבנה הארגוני שלכם – מהיום&nbsp;הראשון.</p>
         </header>
         <div class="s2-stack">
           <div class="s2-card">
             <h3>התאמה מודולרית לצרכי הארגון</h3>
-            <p>בין אם החברה זקוקה לכתובת אחת שלוקחת בעלות על כלל הזירה התפעולית, ובין אם השתלבות חלקה לצד צוותים ייעודיים קיימים <span class="nowrap">(EHS, מתקנים, IT או ניקיון)</span> – הבנת השפה המקצועית של כל ממשק מונעת נפילה בין הכיסאות.</p>
+            <p>בין אם החברה זקוקה לכתובת אחת שלוקחת בעלות על כלל הזירה התפעולית, ובין אם השתלבות חלקה לצד צוותים ייעודיים קיימים <span class="nowrap">(EHS, מתקנים, IT או ניקיון)</span> – הבנת השפה המקצועית של כל ממשק מונעת נפילה&nbsp;בין&nbsp;הכיסאות.</p>
           </div>
           <div class="s2-card">
             <h3>חיבור ישיר בין הנהלה לשטח</h3>
-            <p>תרגום מטרות הנהלה, תקציבים ונהלים לביצוע Hands-on מדויק ביום יום, בלי להציף מנהלים ברעשי רקע.</p>
+            <p>תרגום מטרות הנהלה, תקציבים ונהלים לביצוע <bdi dir="ltr">Hands-on</bdi> מדויק ביום יום, בלי להציף מנהלים ברעשי&nbsp;רקע.</p>
           </div>
           <div class="s2-card">
             <h3>יציבות בשגרה ובתקופות שינוי</h3>
-            <p>ניסיון מוכח בשמירה על תפקוד משרדי חלק וחוויית עובד גבוהה גם בזמן שיפוצים, התרחבות, הטמעת מערכות חדשות, מגיפות או מלחמות.</p>
+            <p>ניסיון מוכח בשמירה על תפקוד משרדי חלק וחוויית עובד גבוהה גם בזמן שיפוצים, התרחבות, הטמעת מערכות חדשות, מגיפות&nbsp;או&nbsp;מלחמות.</p>
           </div>
         </div>
         <span class="slide-num">02 / 12</span>
@@ -954,7 +1004,7 @@
             </div>
             <div class="bento-body">
               <h3>1. תשתיות, בינוי ומתקנים</h3>
-              <p>ניהול קבלנים, הקמת מעבדות ושיפוצים, תחזוקה שוטפת, תחזוקה מונעת, רגולציה ובטיחות (EHS).</p>
+              <p>ניהול קבלנים, הקמת מעבדות ושיפוצים, תחזוקה שוטפת, תחזוקה מונעת, רגולציה ובטיחות&nbsp;<bdi dir="ltr">(EHS)</bdi>.</p>
             </div>
           </div>
           <div class="bento-card">
@@ -963,7 +1013,7 @@
             </div>
             <div class="bento-body">
               <h3>2. תפעול משרד ורווחה</h3>
-              <p>ניהול שירותי ניקיון, ספקי מזון וספקי שירות, הזמנת ציוד משרדי, תכנון והפקת אירועי חברה.</p>
+              <p>ניהול שירותי ניקיון, ספקי מזון וספקי שירות, הזמנת ציוד משרדי, תכנון והפקת אירועי&nbsp;חברה.</p>
             </div>
           </div>
           <div class="bento-card">
@@ -972,7 +1022,7 @@
             </div>
             <div class="bento-body">
               <h3>3. רכש, ספקים ולוגיסטיקה</h3>
-              <p>ניהול משא ומתן, פתיחת ספקים, הזמנות ובקרה בתוכנת ה-ERP/P2P, לצד מעל עשור של ניסיון ביבוא/יצוא כולל בחברות: <span class="nowrap">FedEx, UPS, DHL, Cargo Amerford.</span></p>
+              <p>ניהול משא ומתן, פתיחת ספקים, הזמנות ובקרה בתוכנת ה-<bdi dir="ltr">ERP/P2P</bdi>, לצד מעל עשור של ניסיון ביבוא/יצוא כולל בחברות: <span class="ltr-inline nowrap">FedEx, UPS, DHL, Cargo Amerford</span>.</p>
             </div>
           </div>
           <div class="bento-card">
@@ -981,7 +1031,7 @@
             </div>
             <div class="bento-body">
               <h3>4. תמיכה בהנהלה וכלי ניהול</h3>
-              <p>הכנת מצגות הנהלה, כתיבת נהלים, דוחות סטטוס, בקרות תקציב, תיאום נסיעות בינלאומיות, תיאום ביקורים, תיאום פורומים גדולים, ניהול יומנים, ניהול פרויקטים רוחביים.</p>
+              <p>הכנת מצגות הנהלה, כתיבת נהלים, דוחות סטטוס, בקרות תקציב, תיאום נסיעות בינלאומיות, תיאום ביקורים, תיאום פורומים גדולים, ניהול יומנים, ניהול פרויקטים&nbsp;רוחביים.</p>
             </div>
           </div>
         </div>
@@ -1001,7 +1051,7 @@
             <div class="s4-divider"></div>
             <div class="s4-text">
               <h3>הובלת צוותי פרויקטים</h3>
-              <p>ניהול צוותים רב-תחומיים וקבלני משנה משלב התכנון ועד סיום הפרויקט.</p>
+              <p>ניהול צוותים רב-תחומיים וקבלני משנה משלב התכנון ועד סיום&nbsp;הפרויקט.</p>
             </div>
           </div>
           <div class="s4-card">
@@ -1011,7 +1061,7 @@
             <div class="s4-divider"></div>
             <div class="s4-text">
               <h3>ניהול התפעול האדמיניסטרטיבי השוטף</h3>
-              <p>ניהול משימות וסדר יום שוטף של כוח אדם אדמיניסטרטיבי, צוותי ניקיון ועובדי תחזוקה (קבועים / זמניים) בעבודה היום-יומית.</p>
+              <p>ניהול משימות וסדר יום שוטף של כוח אדם אדמיניסטרטיבי, צוותי ניקיון ועובדי תחזוקה (קבועים / זמניים) בעבודה&nbsp;היום-יומית.</p>
             </div>
           </div>
           <div class="s4-card">
@@ -1021,7 +1071,7 @@
             <div class="s4-divider"></div>
             <div class="s4-text">
               <h3>עבודה גלובלית וממשקי הנהלה</h3>
-              <p>דיווח ישיר להנהלה בכירה, עבודה שוטפת באנגלית מול צוותים בינלאומיים, ותיווך מדויק בין הארגון, העובדים, הספקים ובעלי עניין.</p>
+              <p>דיווח ישיר להנהלה בכירה, עבודה שוטפת באנגלית מול צוותים בינלאומיים, ותיווך מדויק בין הארגון, העובדים, הספקים ובעלי&nbsp;עניין.</p>
             </div>
           </div>
         </div>
@@ -1031,12 +1081,12 @@
       <!-- SLIDE 5: CASE STUDY 1 -->
       <section class="slide" data-slide="5">
         <header class="slide-header">
-          <h1 class="slide-title" style="font-size: 37px;">Case Study #1 – הקמת מעבדות רנטגן מקצה לקצה</h1>
+          <h1 class="slide-title" style="font-size: 38px;"><bdi dir="ltr">Case Study #1</bdi> – הקמת מעבדות רנטגן מקצה לקצה</h1>
         </header>
         <div class="cs-flow">
           <div class="cs-card">
             <h3>האתגר</h3>
-            <p>צורך ארגוני בהקמת מעבדות רנטגן מקומיות וייעודיות לעבודת מהנדסי החברה תחת דרישות רגולציה ובטיחות מחמירות, משלב התכנון ועד לפתיחה מלאה לפעילות.</p>
+            <p>צורך ארגוני בהקמת מעבדות רנטגן מקומיות וייעודיות לעבודת מהנדסי החברה תחת דרישות רגולציה ובטיחות מחמירות, משלב התכנון ועד לפתיחה מלאה&nbsp;לפעילות.</p>
           </div>
           <div class="cs-arrow">
             <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
@@ -1044,9 +1094,9 @@
           <div class="cs-card center">
             <h3>המהלך התפעולי</h3>
             <ul class="cs-bullets">
-              <li><strong>תכנון ורכש:</strong> תכנון פונקציונלי של השטח ושרטוט סקיצות ראשוניות, קבלת הצעות מחיר ובחירת קבלן לפי תקציב, אמינות והוכחת יכולת.</li>
-              <li><strong>ביצוע, רגולציה ו-EHS:</strong> פינוי שטח מקדים עם קבלני שיפוצים והובלות, ניטור ופיקוח על קבלן הבנייה, בדיקת תעודות ואישורי עבודה, שמירה על בטיחות עובדים בשטח ומניעת הפרעה לעובדי המשרד, תיאום מול משרד העבודה והמשרד להגנת הסביבה לקבלת אישורים רגולטוריים.</li>
-              <li><strong>בקרה ומסירה:</strong> דוחות התקדמות להנהלת החברה, נקודות ביקורת והתראות להנהלה בכירה, ניהול שלב העיצוב וההשלמות, אישור תשלומים לספקים ופתיחת המעבדות לעבודת המהנדסים.</li>
+              <li><strong>תכנון ורכש:</strong> תכנון פונקציונלי של השטח ושרטוט סקיצות ראשוניות, קבלת הצעות מחיר ובחירת קבלן לפי תקציב, אמינות והוכחת&nbsp;יכולת.</li>
+              <li><strong>ביצוע, רגולציה ו-<bdi dir="ltr">EHS</bdi>:</strong> פינוי שטח מקדים עם קבלני שיפוצים והובלות, ניטור ופיקוח על קבלן הבנייה, בדיקת תעודות ואישורי עבודה, שמירה על בטיחות עובדים בשטח ומניעת הפרעה לעובדי המשרד, תיאום מול משרד העבודה והמשרד להגנת הסביבה לקבלת אישורים&nbsp;רגולטוריים.</li>
+              <li><strong>בקרה ומסירה:</strong> דוחות התקדמות להנהלת החברה, נקודות ביקורת והתראות להנהלה בכירה, ניהול שלב העיצוב וההשלמות, אישור תשלומים לספקים ופתיחת המעבדות לעבודת&nbsp;המהנדסים.</li>
             </ul>
           </div>
           <div class="cs-arrow">
@@ -1055,7 +1105,7 @@
           <div class="cs-result">
             <div class="cs-result-bar"></div>
             <h3>התוצאה</h3>
-            <p>פתיחת המעבדות לשימוש בתום 3 חודשים מרגע התכנון ועד רגע הפתיחה, תוך כדי תיאום רגולטורי ובטיחותי מלא, הדרכות עובדים, ושקיפות רציפה להנהלה.</p>
+            <p>פתיחת המעבדות לשימוש בתום 3 חודשים מרגע התכנון ועד רגע הפתיחה, תוך כדי תיאום רגולטורי ובטיחותי מלא, הדרכות עובדים, ושקיפות רציפה&nbsp;להנהלה.</p>
           </div>
         </div>
         <span class="slide-num">05 / 12</span>
@@ -1064,22 +1114,22 @@
       <!-- SLIDE 6: CASE STUDY 2 -->
       <section class="slide" data-slide="6">
         <header class="slide-header">
-          <h1 class="slide-title" style="font-size: 33.5px;">Case Study #2 – פרויקט CGEN4: הטמעת מדיניות ומערכות פיננסיות חדשות</h1>
+          <h1 class="slide-title" style="font-size: 35px;"><bdi dir="ltr">Case Study #2</bdi> – פרויקט <bdi dir="ltr">CGEN4</bdi>: הטמעת מדיניות ומערכות פיננסיות חדשות</h1>
         </header>
         <div class="cs-flow">
-          <div class="cs-card">
+          <div class="cs-card compact-side">
             <h3>האתגר</h3>
-            <p>שינוי ארגוני מקיף במדיניות ההוצאות והתשלומים וכמו כן בנוהל פתיחת הספקים והמערכות הפיננסיות בישראל – כולל מעבר מ-SAP ET ל-SAP CP, שינוי של 3 תהליכי עבודה מול ספקים, הטמעת 4 מערכות חדשות והעברת הפיקוח והתפעול הפיננסי להודו.</p>
+            <p>שינוי ארגוני מקיף במדיניות ההוצאות והתשלומים וכמו כן בנוהל פתיחת הספקים והמערכות הפיננסיות בישראל – כולל מעבר מ-<bdi dir="ltr">SAP ET</bdi> ל-<bdi dir="ltr">SAP CP</bdi>, שינוי של 3 תהליכי עבודה מול ספקים, הטמעת 4 מערכות חדשות והעברת הפיקוח והתפעול הפיננסי&nbsp;להודו.</p>
           </div>
           <div class="cs-arrow">
             <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
           </div>
           <div class="cs-card center">
             <h3>המהלך התפעולי</h3>
-            <ul class="cs-bullets">
-              <li><strong>לקיחת בעלות והובלה אתרית:</strong> מעבר מתפקיד איש רכש לתפקיד מנהל רכש והובלת תיאום המהלך ומחלקת הכספים בהטמעתו באתר הרצליה מקצה לקצה.</li>
-              <li><strong>הטמעת אקו-סיסטם טכנולוגי:</strong> שילוב והטמעת מערכות חדשות באתר – דיווח והחזר הוצאות ב-Expense Express, ניהול ספקים והזמנות רכש ב-SAP Ariba, תיאום נסיעות ב-Amex, דיווח שעות עבודה ופרויקטים בסינריון, ניהול כרטסות ותשלומים ב-SAP CP.</li>
-              <li><strong>ליווי אנשים, ממשקים וציות:</strong> הדרכות עובדים, ליווי ותמיכה מקצועית בצוותי הכספים באימוץ הנהלים והמערכות, עבודה שוטפת מול הצוותים בהודו (דוחות, בדיקות, משוב ובקשות סיוע), פיקוח על עמידה בנהלים ותיווך מול ספקים.</li>
+            <ul class="cs-bullets compact">
+              <li><strong>לקיחת בעלות והובלה אתרית:</strong> מעבר מתפקיד איש רכש לתפקיד מנהל רכש והובלת תיאום המהלך ומחלקת הכספים בהטמעתו באתר הרצליה מקצה&nbsp;לקצה.</li>
+              <li><strong>הטמעת אקו-סיסטם טכנולוגי:</strong> שילוב והטמעת מערכות חדשות באתר – דיווח והחזר הוצאות ב-<bdi dir="ltr">Expense Express</bdi>, ניהול ספקים והזמנות רכש ב-<bdi dir="ltr">SAP Ariba</bdi>, תיאום נסיעות ב-<bdi dir="ltr">Amex</bdi>, דיווח שעות עבודה ופרויקטים בסינריון, ניהול כרטסות ותשלומים ב-<bdi dir="ltr">SAP CP</bdi>.</li>
+              <li><strong>ליווי אנשים, ממשקים וציות:</strong> הדרכות עובדים, ליווי ותמיכה מקצועית בצוותי הכספים באימוץ הנהלים והמערכות, עבודה שוטפת מול הצוותים בהודו (דוחות, בדיקות, משוב ובקשות סיוע), פיקוח על עמידה בנהלים ותיווך מול&nbsp;ספקים.</li>
             </ul>
           </div>
           <div class="cs-arrow">
@@ -1088,16 +1138,16 @@
           <div class="cs-result">
             <div class="cs-result-bar"></div>
             <h3>התוצאה</h3>
-            <p>מעבר חלק של האתר למדיניות ולמערכות הגלובליות תוך שמירה על רציפות עסקית וקשרי ספקים תקינים.</p>
+            <p>מעבר חלק של האתר למדיניות ולמערכות הגלובליות תוך שמירה על רציפות עסקית וקשרי ספקים&nbsp;תקינים.</p>
           </div>
         </div>
         <span class="slide-num">06 / 12</span>
       </section>
 
-      <!-- SLIDE 7: TECH, DATA & AI OPS (Balanced Executive Card Layout) -->
+      <!-- SLIDE 7: TECH, DATA & AI OPS -->
       <section class="slide" data-slide="7">
         <header class="slide-header">
-          <h1 class="slide-title" style="font-size: 40px;">היתרון הטכנולוגי והאנליטי (Tech, Data &amp; AI Ops)</h1>
+          <h1 class="slide-title" style="font-size: 42px;">היתרון הטכנולוגי והאנליטי <bdi dir="ltr">(Tech, Data &amp; AI Ops)</bdi></h1>
         </header>
         <div class="s7-wrap">
           <div class="s7-grid">
@@ -1107,7 +1157,7 @@
               </div>
               <div>
                 <h3>ניהול תפעול מבוסס נתונים</h3>
-                <p>הכשרה מקצועית כ-Data Analyst עם שליטה מתקדמת ב-Excel, ידע נרחב בכלי נתונים <span class="nowrap">(SQL, Power BI, Python)</span>, ולימודי תואר ראשון בניהול.</p>
+                <p>הכשרה מקצועית כ-<bdi dir="ltr">Data Analyst</bdi> עם שליטה מתקדמת ב-<bdi dir="ltr">Excel</bdi>, ידע נרחב בכלי נתונים <span class="ltr-inline nowrap">(SQL, Power BI, Python)</span>, ולימודי תואר ראשון&nbsp;בניהול.</p>
               </div>
             </div>
             <div class="s7-card">
@@ -1116,13 +1166,13 @@
               </div>
               <div>
                 <h3>אוטומציה וחיסכון בתלות חיצונית</h3>
-                <p>יכולת גבוהה לבניית מצגות, דוחות בקרה, ופיתוח תהליכי עבודה מבוססי AI וכלים דיגיטליים. עבודה מהירה יותר ויעילה יותר בכל התחומים.</p>
+                <p>יכולת גבוהה לבניית מצגות, דוחות בקרה, ופיתוח תהליכי עבודה מבוססי <bdi dir="ltr">AI</bdi> וכלים דיגיטליים. עבודה מהירה יותר ויעילה יותר בכל&nbsp;התחומים.</p>
               </div>
             </div>
           </div>
           <div class="s7-banner">
             <strong>הוכחת יכולת חיה:</strong>
-            המצגת שאתם צופים בה כרגע תוכננה ונבנתה בתהליך הזה.
+            המצגת שאתם צופים בה כרגע תוכננה ונבנתה בתהליך&nbsp;הזה.
           </div>
         </div>
         <span class="slide-num">07 / 12</span>
@@ -1141,19 +1191,19 @@
                 <div class="main">30 יום | מיפוי ויציבות</div>
                 <div class="sub">(Safety – People – Operations)</div>
               </div>
-              <p>היכרות עם הצוותים וההנהלה, מיפוי בטיחות ומתקנים, סקירת שגרות ניקיון, ציוד וספקים, וזיהוי צווארי בקבוק מיידיים.</p>
+              <p>היכרות עם הצוותים וההנהלה, מיפוי בטיחות ומתקנים, סקירת שגרות ניקיון, ציוד וספקים, וזיהוי צווארי בקבוק&nbsp;מיידיים.</p>
             </div>
             <div class="s8-card">
               <div class="s8-head">
                 <div class="main">60 יום | סדר, ייעול והנעה</div>
               </div>
-              <p>אופטימיזציה של ספקים, רכש וחוזים, הסדרת נהלים ומערכות עבודה, איפוס משימות פתוחות, פיתוח תוכניות תחזוקה מונעת ויצירת תכנית חווית עובד ומיתוג שנתית.</p>
+              <p>אופטימיזציה של ספקים, רכש וחוזים, הסדרת נהלים ומערכות עבודה, איפוס משימות פתוחות, פיתוח תוכניות תחזוקה מונעת ויצירת תכנית חווית עובד ומיתוג&nbsp;שנתית.</p>
             </div>
             <div class="s8-card">
               <div class="s8-head">
                 <div class="main">90 יום | שקט תפעולי מדיד</div>
               </div>
-              <p>תפעול משרדי שוטף ויציב, בקרת תקציבים ודיווחי הנהלה מסודרים שמאפשרים להנהלה להתמקד בליבת העסק.</p>
+              <p>תפעול משרדי שוטף ויציב, בקרת תקציבים ודיווחי הנהלה מסודרים שמאפשרים להנהלה להתמקד בליבת&nbsp;העסק.</p>
             </div>
           </div>
         </div>
@@ -1166,23 +1216,23 @@
           <h1 class="slide-title">רוצים להתנסות מבלי להתחייב?</h1>
         </header>
         <div class="s9-box">
-          <div class="s9-sub">פיילוט ממוקד (Proof of Concept)</div>
-          <p class="s9-intro">אפשר לזהות איכות עוד לפני שפתחתם משרה חדשה או תהליך גיוס, באמצעות שילוב בפרויקט נקודתי:</p>
+          <div class="s9-sub">פיילוט ממוקד <bdi dir="ltr">(Proof of Concept)</bdi></div>
+          <p class="s9-intro">אפשר לזהות איכות עוד לפני שפתחתם משרה חדשה או תהליך גיוס, באמצעות שילוב בפרויקט&nbsp;נקודתי:</p>
           <ul class="s9-list">
             <li>
               <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>הכנת מצגות הנהלה ומצגות עסקיות ברמה גבוהה.</span>
+              <span>הכנת מצגות הנהלה ומצגות עסקיות ברמה&nbsp;גבוהה.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>מיפוי וייעול תהליכי אופרציה, ספקים או הטמעת מערכות.</span>
+              <span>מיפוי וייעול תהליכי אופרציה, ספקים או הטמעת&nbsp;מערכות.</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>תמיכה בפרויקט חד-פעמי, הקמה או תפעול נכס.</span>
+              <span>תמיכה בפרויקט חד-פעמי, הקמה או תפעול&nbsp;נכס.</span>
             </li>
           </ul>
-          <div class="s9-footer">אהבתם את התוצאה ואת הכימיה? נמשיך משם.</div>
+          <div class="s9-footer">אהבתם את התוצאה ואת הכימיה? נמשיך&nbsp;משם.</div>
         </div>
         <span class="slide-num">09 / 12</span>
       </section>
@@ -1191,13 +1241,13 @@
       <section class="slide" data-slide="10">
         <header class="slide-header">
           <h1 class="slide-title">בואו נדבר</h1>
-          <p class="slide-subtitle">ניהול אופרציה משרדית, ניהול מתקנים ופתוח לשיחה על האתגרים שלכם.</p>
+          <p class="slide-subtitle">ניהול אופרציה משרדית, ניהול מתקנים ופתוח לשיחה על האתגרים&nbsp;שלכם.</p>
         </header>
         <div class="s10-grid">
           <div class="s10-card">
             <div class="s10-row">
               <span class="s10-lbl">שם:</span>
-              <span class="s10-val">אלון אלבוחר (Alon Alboher)</span>
+              <span class="s10-val">אלון אלבוחר <bdi dir="ltr">(Alon Alboher)</bdi></span>
             </div>
             <div class="s10-row">
               <span class="s10-lbl">אזור פעילות:</span>
@@ -1229,40 +1279,40 @@
       <!-- SLIDE 11: APPENDIX A -->
       <section class="slide" data-slide="11">
         <header class="slide-header">
-          <h1 class="slide-title" style="font-size: 42px;">ארגז כלים, מערכות ורגולציה (נספח)</h1>
+          <h1 class="slide-title" style="font-size: 44px;">ארגז כלים, מערכות ורגולציה (נספח)</h1>
         </header>
         <div class="s11-grid">
           <div class="s11-card">
-            <div class="s11-head">ERP, רכש ותפעול</div>
+            <div class="s11-head"><bdi dir="ltr">ERP</bdi>, רכש ותפעול</div>
             <ul class="s11-list">
-              <li>SAP (ET &amp; CP)</li>
-              <li>Ariba</li>
-              <li>Priority</li>
-              <li>Expense Express</li>
+              <li><bdi dir="ltr">SAP (ET &amp; CP)</bdi></li>
+              <li><bdi dir="ltr">Ariba</bdi></li>
+              <li><bdi dir="ltr">Priority</bdi></li>
+              <li><bdi dir="ltr">Expense Express</bdi></li>
               <li>סינריון</li>
-              <li>Amex Travel</li>
-              <li>ComBTas Travel</li>
+              <li><bdi dir="ltr">Amex Travel</bdi></li>
+              <li><bdi dir="ltr">ComBTas Travel</bdi></li>
             </ul>
           </div>
           <div class="s11-card">
             <div class="s11-head">דאטה וכלים דיגיטליים</div>
             <ul class="s11-list">
-              <li>Excel</li>
-              <li>SQL</li>
-              <li>כלי AI ואוטומציה</li>
-              <li>MS Office</li>
-              <li>Google Workspace</li>
-              <li>Power BI</li>
-              <li>Python</li>
+              <li><bdi dir="ltr">Excel</bdi></li>
+              <li><bdi dir="ltr">SQL</bdi></li>
+              <li>כלי <bdi dir="ltr">AI</bdi> ואוטומציה</li>
+              <li><bdi dir="ltr">MS Office</bdi></li>
+              <li><bdi dir="ltr">Google Workspace</bdi></li>
+              <li><bdi dir="ltr">Power BI</bdi></li>
+              <li><bdi dir="ltr">Python</bdi></li>
             </ul>
           </div>
           <div class="s11-card">
             <div class="s11-head">לוגיסטיקה ורגולציה</div>
             <ul class="s11-list">
-              <li>8 שנות ניסיון ביבוא/יצוא <span class="nowrap">(DHL, FedEx, UPS,</span> <span class="nowrap">Cargo Amerford)</span></li>
-              <li>ממונה בטיחות קרינה (הדרכות, פיקוח ועבודה מול רגולציה)</li>
-              <li>ניהול תפעול אתרים כולל תחזוקת שבר ותחזוקה מונעת</li>
-              <li>ניהול EHS</li>
+              <li>8 שנות ניסיון ביבוא/יצוא<span class="s11-carriers">(DHL, FedEx, UPS, Cargo Amerford)</span></li>
+              <li>ממונה בטיחות קרינה (הדרכות, פיקוח ועבודה מול&nbsp;רגולציה)</li>
+              <li>ניהול תפעול אתרים כולל תחזוקת שבר ותחזוקה&nbsp;מונעת</li>
+              <li>ניהול <bdi dir="ltr">EHS</bdi></li>
             </ul>
           </div>
         </div>
@@ -1272,20 +1322,20 @@
       <!-- SLIDE 12: APPENDIX B -->
       <section class="slide" data-slide="12">
         <header class="slide-header">
-          <h1 class="slide-title" style="font-size: 42px;">תמצית מנהלים למגייסים (נספח)</h1>
+          <h1 class="slide-title" style="font-size: 44px;">תמצית מנהלים למגייסים (נספח)</h1>
         </header>
         <div class="s12-stack">
           <div class="s12-card">
             <strong>ניסיון:</strong>
-            מעל עשור בתפעול משרדי, רכש, לוגיסטיקה וניהול מתקנים בתאגידים בינלאומיים וחברות בצמיחה.
+            מעל עשור בתפעול משרדי, רכש, לוגיסטיקה וניהול מתקנים בתאגידים בינלאומיים וחברות&nbsp;בצמיחה.
           </div>
           <div class="s12-card">
             <strong>השכלה והכשרה:</strong>
-            סטודנט ל-B.A בניהול (האוניברסיטה הפתוחה, ממוצע 83), בוגר קורס Data Analytics של האוניברסיטה הפתוחה בהיקף 300 שעות (באמצעות מכללת iNT).
+            סטודנט ל-<bdi dir="ltr">B.A</bdi> בניהול (האוניברסיטה הפתוחה, ממוצע 83), בוגר קורס <bdi dir="ltr">Data Analytics</bdi> של האוניברסיטה הפתוחה בהיקף 300 שעות (באמצעות מכללת&nbsp;<bdi dir="ltr">iNT</bdi>).
           </div>
           <div class="s12-card">
             <strong>שפות:</strong>
-            עברית שפת אם | אנגלית ברמת שפת אם.
+            עברית שפת אם | אנגלית ברמת שפת&nbsp;אם.
           </div>
         </div>
         <span class="slide-num">12 / 12</span>
