@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Alon Alboher – Office Excellence &amp; Facilities Operations</title>
   <meta name="description" content="תפעול משרדי וניהול מתקנים מקצה לקצה – שקט תפעולי להנהלה ולארגון." />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg-graphite: #14171A;
@@ -35,7 +34,6 @@
       user-select: none;
     }
 
-    /* Progress bar at very top */
     .progress-track {
       position: fixed;
       top: 0;
@@ -53,7 +51,6 @@
       transition: width 0.28s ease;
     }
 
-    /* Main full-screen slide stage */
     .stage {
       position: fixed;
       inset: 0;
@@ -85,7 +82,6 @@
       max-height: 100%;
     }
 
-    /* Clickable PDF hyperlink annotations layer (Slide 10 phone/email/LinkedIn) */
     .annotation-layer {
       position: absolute;
       inset: 0;
@@ -106,7 +102,6 @@
       outline: 1px solid rgba(125, 155, 139, 0.45);
     }
 
-    /* Side edge hover arrows for desktop presentation feel */
     .edge-nav {
       position: fixed;
       top: 50%;
@@ -139,15 +134,9 @@
       cursor: default;
     }
 
-    .edge-prev {
-      right: 14px;
-    }
+    .edge-prev { right: 14px; }
+    .edge-next { left: 14px; }
 
-    .edge-next {
-      left: 14px;
-    }
-
-    /* Bottom floating control bar */
     .controls-bar {
       position: fixed;
       bottom: 14px;
@@ -231,7 +220,6 @@
       flex-shrink: 0;
     }
 
-    /* Loading & Fallback states */
     .status-box {
       position: fixed;
       inset: 0;
@@ -264,12 +252,8 @@
     }
 
     @media (max-width: 768px) {
-      .stage {
-        padding: 8px 8px 66px 8px;
-      }
-      .edge-nav {
-        display: none;
-      }
+      .stage { padding: 8px 8px 66px 8px; }
+      .edge-nav { display: none; }
       .controls-bar {
         width: calc(100% - 20px);
         max-width: 440px;
@@ -277,13 +261,8 @@
         padding: 6px 10px;
         gap: 4px;
       }
-      .btn-label-hide-mobile {
-        display: none;
-      }
-      .btn {
-        padding: 7px 10px;
-        font-size: 13px;
-      }
+      .btn-label-hide-mobile { display: none; }
+      .btn { padding: 7px 10px; font-size: 13px; }
     }
   </style>
 </head>
@@ -344,7 +323,7 @@
       <span class="btn-label-hide-mobile">מסך מלא</span>
     </button>
 
-    <a class="btn" href="./Alon_Alboher_Portfolio.pdf" download="Alon_Alboher_Portfolio.pdf" title="הורדת המצגת כ-PDF">
+    <a class="btn" id="btn-download" href="./Alon_Alboher_Portfolio.pdf" download="Alon_Alboher_Portfolio.pdf" title="הורדת המצגת כ-PDF">
       <svg class="icon" viewBox="0 0 24 24">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
         <polyline points="7 10 12 15 17 10"></polyline>
@@ -355,7 +334,12 @@
   </nav>
 
   <script>
-    const PDF_URL = './Alon_Alboher_Portfolio.pdf';
+    const DEFAULT_PDF = './Alon_Alboher_Portfolio.pdf';
+    const PDFJS_CDNS = [
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+      'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+      'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+    ];
 
     const statusBox = document.getElementById('status-box');
     const statusText = document.getElementById('status-text');
@@ -373,6 +357,7 @@
     const edgePrev = document.getElementById('edge-prev');
     const edgeNext = document.getElementById('edge-next');
     const btnFullscreen = document.getElementById('btn-fullscreen');
+    const btnDownload = document.getElementById('btn-download');
     const pageCounter = document.getElementById('page-counter');
     const progressFill = document.getElementById('progress-fill');
 
@@ -384,6 +369,58 @@
 
     function pad2(n) {
       return String(n).padStart(2, '0');
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Failed to load ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensurePdfJsLoaded() {
+      if (window.pdfjsLib) return;
+      for (const url of PDFJS_CDNS) {
+        try {
+          await loadScript(url);
+          if (window.pdfjsLib) return;
+        } catch (e) {
+          // Try next CDN
+        }
+      }
+      throw new Error('Could not load PDF engine from any CDN');
+    }
+
+    async function resolvePdfUrl() {
+      // 1. Check default exact filename
+      try {
+        const res = await fetch(DEFAULT_PDF, { method: 'HEAD' });
+        if (res.ok) return DEFAULT_PDF;
+      } catch (e) {}
+
+      // 2. Auto-discover any .pdf in the GitHub Pages repository if filename differs
+      try {
+        const host = window.location.hostname; // <user>.github.io
+        if (host.endsWith('.github.io')) {
+          const owner = host.split('.')[0];
+          const pathParts = window.location.pathname.split('/').filter(Boolean);
+          const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+          const apiRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`);
+          if (apiRes.ok) {
+            const files = await apiRes.json();
+            const pdfFile = files.find(f => f.name && f.name.toLowerCase().endsWith('.pdf'));
+            if (pdfFile) {
+              return './' + encodeURIComponent(pdfFile.name);
+            }
+          }
+        }
+      } catch (e) {}
+
+      return DEFAULT_PDF;
     }
 
     function getInitialPage() {
@@ -439,9 +476,7 @@
             annotationLayer.appendChild(a);
           }
         });
-      } catch (e) {
-        // Ignore annotation errors gracefully
-      }
+      } catch (e) {}
     }
 
     async function renderPage(num) {
@@ -514,19 +549,16 @@
       }
     }
 
-    // Button listeners
     btnNext.addEventListener('click', nextSlide);
     edgeNext.addEventListener('click', nextSlide);
     btnPrev.addEventListener('click', prevSlide);
     edgePrev.addEventListener('click', prevSlide);
     btnFullscreen.addEventListener('click', toggleFullscreen);
 
-    // Click on slide area to advance (unless clicking a hyperlink)
     slideWrapper.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
       const rect = slideWrapper.getBoundingClientRect();
       const clickX = e.clientX - rect.left;
-      // In RTL: clicking left 70% advances forward, clicking right 30% goes back
       if (clickX > rect.width * 0.72) {
         prevSlide();
       } else {
@@ -534,7 +566,6 @@
       }
     });
 
-    // Keyboard navigation (RTL natural arrows)
     document.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') {
         e.preventDefault();
@@ -553,7 +584,6 @@
       }
     });
 
-    // Touch swipe support for mobile
     let touchStartX = 0;
     let touchStartY = 0;
     stage.addEventListener('touchstart', (e) => {
@@ -568,29 +598,31 @@
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-          // RTL swipe: swiping right-to-left (dx < 0) advances to next slide
           if (dx < 0) nextSlide();
           else prevSlide();
         }
       }
     }, { passive: true });
 
-    // Responsive re-render on resize
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => renderPage(currentPage), 120);
     });
 
-    // Initialize PDF.js
     async function init() {
+      let resolvedUrl = DEFAULT_PDF;
       try {
-        if (!window.pdfjsLib) {
-          throw new Error('PDF.js failed to load');
-        }
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        resolvedUrl = await resolvePdfUrl();
+        fallbackLink.href = resolvedUrl;
+        btnDownload.href = resolvedUrl;
 
-        const loadingTask = pdfjsLib.getDocument(PDF_URL);
+        await ensurePdfJsLoaded();
+
+        // Disable cross-origin WebWorker so GitHub Pages never blocks worker creation
+        const loadingTask = pdfjsLib.getDocument({
+          url: resolvedUrl,
+          disableWorker: true
+        });
         pdfDoc = await loadingTask.promise;
         totalPages = pdfDoc.numPages;
         currentPage = getInitialPage();
