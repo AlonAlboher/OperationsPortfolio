@@ -276,7 +276,7 @@
   <div class="status-box" id="status-box">
     <div class="spinner" id="spinner"></div>
     <div id="status-text" style="color: var(--text-grey); font-size: 15px;">טוען את המצגת...</div>
-    <a id="fallback-link" href="./Alon_Alboher_Portfolio.pdf" class="btn btn-primary" style="display: none; margin-top: 6px;">
+    <a id="fallback-link" href="./Alon_Alboher_Operations_Portfolio.pdf" class="btn btn-primary" style="display: none; margin-top: 6px;">
       פתיחת קובץ המצגת (PDF)
     </a>
   </div>
@@ -323,7 +323,7 @@
       <span class="btn-label-hide-mobile">מסך מלא</span>
     </button>
 
-    <a class="btn" id="btn-download" href="./Alon_Alboher_Portfolio.pdf" download="Alon_Alboher_Portfolio.pdf" title="הורדת המצגת כ-PDF">
+    <a class="btn" id="btn-download" href="./Alon_Alboher_Operations_Portfolio.pdf" download="Alon_Alboher_Operations_Portfolio.pdf" title="הורדת המצגת כ-PDF">
       <svg class="icon" viewBox="0 0 24 24">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
         <polyline points="7 10 12 15 17 10"></polyline>
@@ -334,11 +334,20 @@
   </nav>
 
   <script>
-    const DEFAULT_PDF = './Alon_Alboher_Portfolio.pdf';
-    const PDFJS_CDNS = [
-      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-      'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
-      'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+    const DEFAULT_PDF = './Alon_Alboher_Operations_Portfolio.pdf';
+    const PDFJS_SOURCES = [
+      {
+        lib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+        worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+      },
+      {
+        lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+        worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+      },
+      {
+        lib: 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js',
+        worker: 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+      }
     ];
 
     const statusBox = document.getElementById('status-box');
@@ -382,29 +391,44 @@
       });
     }
 
-    async function ensurePdfJsLoaded() {
-      if (window.pdfjsLib) return;
-      for (const url of PDFJS_CDNS) {
-        try {
-          await loadScript(url);
-          if (window.pdfjsLib) return;
-        } catch (e) {
-          // Try next CDN
+    async function configureWorker(workerUrl) {
+      // Create a same-origin Blob URL so GitHub Pages never blocks cross-origin WebWorkers
+      try {
+        const resp = await fetch(workerUrl);
+        if (resp.ok) {
+          const code = await resp.text();
+          const blob = new Blob([code], { type: 'application/javascript' });
+          pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(blob);
+          return true;
         }
+      } catch (e) {}
+      pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
+      return false;
+    }
+
+    async function ensurePdfJsLoaded() {
+      for (const pair of PDFJS_SOURCES) {
+        try {
+          if (!window.pdfjsLib) {
+            await loadScript(pair.lib);
+          }
+          if (window.pdfjsLib) {
+            const hasBlobWorker = await configureWorker(pair.worker);
+            return hasBlobWorker;
+          }
+        } catch (e) {}
       }
-      throw new Error('Could not load PDF engine from any CDN');
+      throw new Error('Could not load PDF engine');
     }
 
     async function resolvePdfUrl() {
-      // 1. Check default exact filename
       try {
         const res = await fetch(DEFAULT_PDF, { method: 'HEAD' });
         if (res.ok) return DEFAULT_PDF;
       } catch (e) {}
 
-      // 2. Auto-discover any .pdf in the GitHub Pages repository if filename differs
       try {
-        const host = window.location.hostname; // <user>.github.io
+        const host = window.location.hostname;
         if (host.endsWith('.github.io')) {
           const owner = host.split('.')[0];
           const pathParts = window.location.pathname.split('/').filter(Boolean);
@@ -616,12 +640,11 @@
         fallbackLink.href = resolvedUrl;
         btnDownload.href = resolvedUrl;
 
-        await ensurePdfJsLoaded();
+        const hasBlobWorker = await ensurePdfJsLoaded();
 
-        // Disable cross-origin WebWorker so GitHub Pages never blocks worker creation
         const loadingTask = pdfjsLib.getDocument({
           url: resolvedUrl,
-          disableWorker: true
+          disableWorker: !hasBlobWorker
         });
         pdfDoc = await loadingTask.promise;
         totalPages = pdfDoc.numPages;
